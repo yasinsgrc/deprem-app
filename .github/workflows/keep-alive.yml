@@ -1,0 +1,37 @@
+name: Keep BTP App Alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'  # Her 10 dakikada bir
+  workflow_dispatch:          # Manuel de çalıştırılabilir
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install CF CLI
+        run: |
+          curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&stable" | tar -zx
+          sudo mv cf8 /usr/local/bin/cf
+
+      - name: Login to BTP
+        run: |
+          cf login \
+            -a https://api.cf.us10-001.hana.ondemand.com \
+            -u "${{ secrets.CF_USERNAME }}" \
+            -p "${{ secrets.CF_PASSWORD }}" \
+            -o "${{ secrets.CF_ORG }}" \
+            -s dev
+
+      - name: Check and Start App
+        run: |
+          STATUS=$(cf app deprem-app-srv | grep "#0" | awk '{print $2}')
+          echo "App status: $STATUS"
+          if [ "$STATUS" != "running" ]; then
+            echo "App is not running! Starting..."
+            cf start deprem-app-srv
+          else
+            echo "App is running, nothing to do."
+          fi
+
+          
