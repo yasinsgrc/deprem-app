@@ -1,0 +1,452 @@
+<mvc:View
+    controllerName="depremapp.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <App id="app">
+        <pages>
+            <Page title="{i18n>appTitle}">
+                <headerContent>
+                    <Button
+                        icon="sap-icon://refresh"
+                        press=".onRefresh"
+                        tooltip="{i18n>refreshTooltip}"
+                        type="Emphasized"
+                    />
+                </headerContent>
+
+                <content>
+                    <!-- FİLTRE PANELİ -->
+                    <Panel
+                        headerText="Filtrele"
+                        expandable="true"
+                        expanded="true"
+                        class="sapUiSmallMargin"
+                    >
+                        <content>
+                            <l:HorizontalLayout
+                                class="sapUiSmallMargin"
+                                allowWrapping="true"
+                            >
+                                <l:VerticalLayout class="sapUiSmallMarginEnd">
+                                    <Label
+                                        text="Başlangıç Tarihi"
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <DatePicker
+                                        id="startDate"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="dd.MM.yyyy"
+                                        placeholder="Başlangıç"
+                                    />
+                                </l:VerticalLayout>
+                                <l:VerticalLayout class="sapUiSmallMarginEnd">
+                                    <Label
+                                        text="Bitiş Tarihi"
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <DatePicker
+                                        id="endDate"
+                                        valueFormat="yyyy-MM-dd"
+                                        displayFormat="dd.MM.yyyy"
+                                        placeholder="Bitiş"
+                                    />
+                                </l:VerticalLayout>
+                                <l:VerticalLayout class="sapUiSmallMarginEnd">
+                                    <Label
+                                        text="İl"
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <Select
+                                        id="provinceSelect"
+                                        width="200px"
+                                    >
+                                        <items>
+                                            <core:Item
+                                                key="ALL"
+                                                text="Tüm İller"
+                                            />
+                                            <core:Item
+                                                key="Adana"
+                                                text="Adana"
+                                            />
+                                            <core:Item
+                                                key="Adıyaman"
+                                                text="Adıyaman"
+                                            />
+                                            <core:Item
+                                                key="Afyonkarahisar"
+                                                text="Afyonkarahisar"
+                                            />
+                                            <core:Item
+                                                key="Ağrı"
+                                                text="Ağrı"
+                                            />
+                                            <core:Item
+                                                key="Ankara"
+                                                text="Ankara"
+                                            />
+                                            <core:Item
+                                                key="Antalya"
+                                                text="Antalya"
+                                            />
+                                            <core:Item
+                                                key="Aydın"
+                                                text="Aydın"
+                                            />
+                                            <core:Item
+                                                key="Balıkesir"
+                                                text="Balıkesir"
+                                            />
+                                            <core:Item
+                                                key="Bingöl"
+                                                text="Bingöl"
+                                            />
+                                            <core:Item
+                                                key="Bursa"
+                                                text="Bursa"
+                                            />
+                                            <core:Item
+                                                key="Denizli"
+                                                text="Denizli"
+                                            />
+                                            <core:Item
+                                                key="Diyarbakır"
+                                                text="Diyarbakır"
+                                            />
+                                            <core:Item
+                                                key="Elazığ"
+                                                text="Elazığ"
+                                            />
+                                            <core:Item
+                                                key="Erzincan"
+                                                text="Erzincan"
+                                            />
+                                            <core:Item
+                                                key="Erzurum"
+                                                text="Erzurum"
+                                            />
+                                            <core:Item
+                                                key="Gaziantep"
+                                                text="Gaziantep"
+                                            />
+                                            <core:Item
+                                                key="Hatay"
+                                                text="Hatay"
+                                            />
+                                            <core:Item
+                                                key="İstanbul"
+                                                text="İstanbul"
+                                            />
+                                            <core:Item
+                                                key="İzmir"
+                                                text="İzmir"
+                                            />
+                                            <core:Item
+                                                key="Kahramanmaraş"
+                                                text="Kahramanmaraş"
+                                            />
+                                            <core:Item
+                                                key="Kastamonu"
+                                                text="Kastamonu"
+                                            />
+                                            <core:Item
+                                                key="Kayseri"
+                                                text="Kayseri"
+                                            />
+                                            <core:Item
+                                                key="Kocaeli"
+                                                text="Kocaeli"
+                                            />
+                                            <core:Item
+                                                key="Konya"
+                                                text="Konya"
+                                            />
+                                            <core:Item
+                                                key="Kütahya"
+                                                text="Kütahya"
+                                            />
+                                            <core:Item
+                                                key="Malatya"
+                                                text="Malatya"
+                                            />
+                                            <core:Item
+                                                key="Manisa"
+                                                text="Manisa"
+                                            />
+                                            <core:Item
+                                                key="Mardin"
+                                                text="Mardin"
+                                            />
+                                            <core:Item
+                                                key="Muğla"
+                                                text="Muğla"
+                                            />
+                                            <core:Item
+                                                key="Samsun"
+                                                text="Samsun"
+                                            />
+                                            <core:Item
+                                                key="Siirt"
+                                                text="Siirt"
+                                            />
+                                            <core:Item
+                                                key="Sivas"
+                                                text="Sivas"
+                                            />
+                                            <core:Item
+                                                key="Şanlıurfa"
+                                                text="Şanlıurfa"
+                                            />
+                                            <core:Item
+                                                key="Tunceli"
+                                                text="Tunceli"
+                                            />
+                                            <core:Item
+                                                key="Van"
+                                                text="Van"
+                                            />
+                                            <core:Item
+                                                key="Yozgat"
+                                                text="Yozgat"
+                                            />
+                                            <core:Item
+                                                key="Zonguldak"
+                                                text="Zonguldak"
+                                            />
+                                        </items>
+                                    </Select>
+                                </l:VerticalLayout>
+                                <l:VerticalLayout class="sapUiSmallMarginEnd">
+                                    <Label
+                                        text=" "
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <Button
+                                        text="Ara"
+                                        type="Emphasized"
+                                        icon="sap-icon://search"
+                                        press=".onSearch"
+                                        class="sapUiSmallMarginEnd"
+                                    />
+                                </l:VerticalLayout>
+                                <l:VerticalLayout>
+                                    <Label
+                                        text=" "
+                                        class="sapUiTinyMarginBottom"
+                                    />
+                                    <Button
+                                        text="Temizle"
+                                        icon="sap-icon://clear-filter"
+                                        press=".onClearFilter"
+                                    />
+                                </l:VerticalLayout>
+                            </l:HorizontalLayout>
+                        </content>
+                    </Panel>
+                    <!-- ÖZET KARTLAR -->
+                    <l:HorizontalLayout
+                        class="sapUiSmallMargin"
+                        allowWrapping="true"
+                        id="summaryCards"
+                    >
+                        <!-- Toplam Deprem -->
+                        <GenericTile
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+                            header="Toplam Deprem"
+                            subheader="Bugün"
+                            press=".onTilePress"
+                            frameType="TwoByOne"
+                            state="{view>/tileState}"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent
+                                            value="{view>/toplamDeprem}"
+                                            valueColor="Good"
+                                            indicator="None"
+                                            scale="adet"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                        <!-- En Büyük Deprem -->
+                        <GenericTile
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+                            header="En Büyük Deprem"
+                            subheader="{view>/enBuyukKonum}"
+                            frameType="TwoByOne"
+                            state="{view>/tileState}"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent
+                                            value="{view>/enBuyukMag}"
+                                            valueColor="{view>/enBuyukRenk}"
+                                            scale="M"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                        <!-- Ortalama Büyüklük -->
+                        <GenericTile
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+                            header="Ortalama Büyüklük"
+                            subheader="Tüm depremler"
+                            frameType="TwoByOne"
+                            state="{view>/tileState}"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent
+                                            value="{view>/ortBuyukluk}"
+                                            valueColor="Neutral"
+                                            scale="M"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                        <!-- 4.0+ Uyarı -->
+                        <GenericTile
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom"
+                            header="4.0+ Deprem"
+                            subheader="Dikkat gerektiren"
+                            frameType="TwoByOne"
+                            state="{view>/tileState}"
+                        >
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent
+                                            value="{view>/tehlikeliSayi}"
+                                            valueColor="{view>/tehlikeliRenk}"
+                                            scale="adet"
+                                        />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+                    </l:HorizontalLayout>
+                    <!-- SEKME ÇUBUĞU -->
+                    <IconTabBar
+                        id="mainTabBar"
+                        select=".onTabSelect"
+                        class="sapUiSmallMargin"
+                    >
+                        <!-- LİSTE SEKMESİ -->
+                        <items>
+                            <IconTabFilter
+                                icon="sap-icon://list"
+                                text="Liste"
+                                key="liste"
+                            >
+                                <List
+                                    id="depremList"
+                                    items="{view>/depremler}"
+                                    growing="true"
+                                    growingThreshold="20"
+                                    noDataText="{i18n>noDataText}"
+                                >
+                                    <headerToolbar>
+                                        <OverflowToolbar>
+                                            <ToolbarSpacer />
+                                            <Label text="Toplam:" />
+                                            <ObjectNumber
+                                                number="{= ${view>/depremler}.length }"
+                                                state="Success"
+                                                emphasized="true"
+                                            />
+                                        </OverflowToolbar>
+                                    </headerToolbar>
+                                    <items>
+                                        <CustomListItem>
+                                            <l:VerticalLayout
+                                                class="sapUiSmallMargin"
+                                            >
+                                                <l:HorizontalLayout>
+                                                    <ObjectIdentifier
+                                                        title="{view>location}"
+                                                        text="{path: 'view>date', formatter: '.formatTarih'}"
+                                                        class="sapUiSmallMarginEnd"
+                                                    />
+                                                    <ObjectNumber
+                                                        number="{path: 'view>magnitude', formatter: '.formatBuyukluk'}"
+                                                        state="{path: 'view>magnitude', formatter: '.formatDepremSeverity'}"
+                                                        unit="M"
+                                                        emphasized="true"
+                                                    />
+                                                </l:HorizontalLayout>
+                                                <l:HorizontalLayout
+                                                    class="sapUiSmallMarginTop"
+                                                >
+                                                    <ObjectStatus
+                                                        text="Derinlik: {view>depth} km"
+                                                        icon="sap-icon://dimension"
+                                                        class="sapUiTinyMarginEnd"
+                                                    />
+                                                    <ObjectStatus
+                                                        text="{path: 'view>depth', formatter: '.formatYakinlik'}"
+                                                        icon="sap-icon://distance"
+                                                        class="sapUiTinyMarginEnd"
+                                                    />
+                                                    <ObjectStatus
+                                                        text="{path: 'view>date', formatter: '.formatSaat'}"
+                                                        icon="sap-icon://time-entry-request"
+                                                    />
+                                                </l:HorizontalLayout>
+                                            </l:VerticalLayout>
+                                        </CustomListItem>
+                                    </items>
+                                </List>
+                            </IconTabFilter>
+
+                            <!-- HARİTA SEKMESİ -->
+                            <IconTabFilter
+                                icon="sap-icon://map"
+                                text="Harita"
+                                key="harita"
+                            >
+                                <core:HTML
+                                    id="mapContainer"
+                                    content="&lt;div id='leafletMap' style='height:600px; width:100%;'&gt;&lt;/div&gt;"
+                                />
+                            </IconTabFilter>
+                            <!-- GRAFİK SEKMESİ -->
+                            <IconTabFilter
+                                icon="sap-icon://bar-chart"
+                                text="Grafik"
+                                key="grafik"
+                            >
+                                <core:HTML
+                                    id="chartContainer"
+                                    content="
+        &lt;div style='padding:20px; display:flex; gap:40px; align-items:flex-start;'&gt;
+            &lt;div&gt;
+                &lt;canvas id='depremChart' width='680' height='360'&gt;&lt;/canvas&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+                &lt;canvas id='depremPie' width='380' height='360'&gt;&lt;/canvas&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    "
+                                />
+                            </IconTabFilter>
+                        </items>
+                    </IconTabBar>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
