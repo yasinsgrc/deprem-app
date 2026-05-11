@@ -2,8 +2,8 @@ name: Keep BTP App Alive
 
 on:
   schedule:
-    - cron: '*/10 * * * *'  # Her 10 dakikada bir
-  workflow_dispatch:          # Manuel de çalıştırılabilir
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
 
 jobs:
   keep-alive:
@@ -33,5 +33,3 @@ jobs:
           else
             echo "App is running, nothing to do."
           fi
-
-          
